@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Notes | My Reading Journal</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">BookNotes.</a>
+
+        <nav>
+            <a href="/">My Library</a>
+            <a href="/books/add" class="add-button">+ Add Book</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR PERSONAL READING JOURNAL</p>
+
+            <h1>Books that stay<br>with you.</h1>
+
+            <p class="hero-description">
+                A collection of ideas, lessons and stories
+                worth remembering.
+            </p>
+        </section>
+
+        <section class="library-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Library</h2>
+                    <p>Books you've read and thoughts you've collected.</p>
+                </div>
+
+                <form action="/" method="GET" class="sort-form">
+                    <label for="sort">Sort by:</label>
+
+                    <select name="sort" id="sort" onchange="this.form.submit()">
+                        <option value="recent" <%= sort === 'recent' ? 'selected' : '' %>>
+                            Recently Read
+                        </option>
+
+                        <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>
+                            Highest Rated
+                        </option>
+
+                        <option value="title" <%= sort === 'title' ? 'selected' : '' %>>
+                            Title A-Z
+                        </option>
+                    </select>
+                </form>
+            </div>
+
+            <% if (books.length === 0) { %>
+
+                <div class="empty-state">
+                    <h3>Your library is empty.</h3>
+                    <p>Start adding books you've read and save your favorite ideas.</p>
+                    <a href="/books/add" class="add-button">Add Your First Book</a>
+                </div>
+
+            <% } else { %>
+
+                <div class="book-grid">
+
+                    <% books.forEach(book => { %>
+
+                        <article class="book-card">
+
+                            <div class="cover-container">
+
+                                <% if (book.cover_id) { %>
+
+                                    <img
+                                        src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-L.jpg"
+                                        alt="<%= book.title %> cover"
+                                        class="book-cover"
+                                    >
+
+                                <% } else { %>
+
+                                    <div class="no-cover">
+                                        <span><%= book.title %></span>
+                                    </div>
+
+                                <% } %>
+
+                            </div>
+
+                            <div class="book-details">
+
+                                <h3><%= book.title %></h3>
+
+                                <p class="author">
+                                    <%= book.author || 'Unknown Author' %>
+                                </p>
+
+                                <div class="rating">
+                                    <% for (let i = 1; i <= 5; i++) { %>
+                                        <span class="<%= i <= book.rating ? 'star-filled' : 'star-empty' %>">
+                                            ★
+                                        </span>
+                                    <% } %>
+                                </div>
+
+                                <p class="date-read">
+                                    <%= book.date_read
+                                        ? new Date(book.date_read).toLocaleDateString('en-IN', {
+                                            day: 'numeric',
+                                            month: 'short',
+                                            year: 'numeric'
+                                        })
+                                        : 'Date not recorded'
+                                    %>
+                                </p>
+
+                                <p class="notes">
+                                    <%= book.notes || 'No notes added yet.' %>
+                                </p>
+
+                                <div class="card-actions">
+
+                                    <a href="/books/<%= book.id %>/edit" class="edit-button">
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="/books/<%= book.id %>/delete"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this book?');"
+                                    >
+                                        <button type="submit" class="delete-button">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Built for readers who want to remember what they read.</p>
+    </footer>
+
+</body>
+</html>
