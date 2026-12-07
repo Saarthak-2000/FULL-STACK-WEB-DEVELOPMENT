@@ -1,0 +1,18 @@
+import React from "react";
+import ReactDOM from "react-dom";
+import App from "./App";
+
+
+
+
+ReactDOM.render(
+  <App />,
+  document.getElementById("root")
+);
+//split into two components, Heading and List, and import them into App.jsx. Then render them inside the App component.
+
+// If you're running this locally in VS Code use the commands:
+// npm install
+// to install the node modules and
+// npm run dev
+// to launch your react project in your browser
