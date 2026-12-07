@@ -1,0 +1,18 @@
+Section-34- Capstone project Book Notes
+
+1. create file  .env
+paste this code
+
+PORT=3000
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=book-notes
+DB_PASSWORD=Your_DB_Password
+DB_PORT=5432
+
+
+2. create file .gitignore and paste this
+paste this code
+
+node_modules/
+.env
